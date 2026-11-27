@@ -1,0 +1,345 @@
+
+/* ========================================
+   Design tokens
+   ======================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f7f7f4;
+  --color-text: #33413b;
+  --color-heading: #192521;
+  --color-muted: #52645b;
+  --color-accent: #306b53;
+  --color-surface: #e9eeea;
+  --color-border: #ccd6cf;
+  --color-focus: #2563eb;
+
+  --font-body: Georgia, Cambria, "Times New Roman", serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --reading-width: 68ch;
+  --radius: 0.75rem;
+}
+
+/* ========================================
+   Reset and base styles
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* ========================================
+   Article layout
+   ======================================== */
+
+article {
+  max-inline-size: var(--reading-width);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 7vw, 6rem);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+article > header {
+  margin-block-end: 2.5rem;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  inline-size: 3rem;
+  block-size: 0.25rem;
+  margin-block-start: 1.5rem;
+  border-radius: 1rem;
+  background: var(--color-accent);
+}
+
+p {
+  margin-block: 0 1.5em;
+}
+
+em {
+  font-style: italic;
+}
+
+cite {
+  font-style: italic;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+/* ========================================
+   Block quotations
+   ======================================== */
+
+blockquote {
+  margin: 2rem 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-inline-start: 3px solid var(--color-accent);
+  font-style: italic;
+}
+
+blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+/* Preserve emphasis within italic quotations */
+
+blockquote em {
+  font-weight: 700;
+}
+
+/* ========================================
+   Publisher's endorsement
+   ======================================== */
+
+aside {
+  margin-block: 2.5rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 0;
+}
+
+aside blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-heading);
+}
+
+figcaption {
+  margin-block-start: 1.25rem;
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Ordered lists
+   ======================================== */
+
+ol {
+  margin-block: 1.5rem 2rem;
+  padding-inline-start: 2rem;
+}
+
+li {
+  padding-inline-start: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+li::marker {
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Links and keyboard focus
+   ======================================== */
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ========================================
+   Source and attribution
+   ======================================== */
+
+article > footer {
+  margin-block-start: 3rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+footer p:last-child {
+  margin-block-end: 0;
+}
+
+/* ========================================
+   Accessible skip link
+   ======================================== */
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-bg);
+  color: var(--color-accent);
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  font-family: var(--font-ui);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ========================================
+   Automatic dark mode
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #141a17;
+    --color-text: #d5ded8;
+    --color-heading: #f1f5f2;
+    --color-muted: #aabbb0;
+    --color-accent: #91d5b3;
+    --color-surface: #202c25;
+    --color-border: #3b4c42;
+    --color-focus: #93c5fd;
+  }
+}
+
+/* ========================================
+   Small screens
+   ======================================== */
+
+@media (max-width: 480px) {
+  article {
+    padding-block: 2rem;
+  }
+
+  blockquote {
+    padding-inline-start: 1rem;
+  }
+
+  aside blockquote {
+    padding-inline-start: 0;
+  }
+}
+
+/* ========================================
+   Windows high contrast mode
+   ======================================== */
+
+@media (forced-colors: active) {
+  aside,
+  blockquote {
+    border-color: CanvasText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ========================================
+   Print styles
+   ======================================== */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: #fff;
+    --color-text: #000;
+    --color-heading: #000;
+    --color-muted: #333;
+    --color-accent: #000;
+    --color-surface: #fff;
+    --color-border: #999;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  article {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  aside,
+  blockquote {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .skip-link {
+    display: none;
+  }
+}
